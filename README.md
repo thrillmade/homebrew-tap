@@ -12,7 +12,7 @@ brew install thrillmade/tap/logmind
 
 - **clud-bug** installs with npm now. If you got it here, run `brew uninstall clud-bug`, then follow [its README](https://github.com/thrillmade/clud-bug#readme). The copy that was here stopped at 0.6.34.
 - **skdd** installed logmind and clud-bug together, and it's gone. If you have it, run `brew uninstall skdd clud-bug`, then install the 2 tools one by one.
-- **thrillmade/logmind**, the older tap, stopped at logmind 0.3.4. To move over, run `brew uninstall thrillmade/logmind/logmind` and `brew untap thrillmade/logmind`, then the command at the top.
+- **thrillmade/logmind**, the older tap, stopped at logmind 0.6.16. To move over, run `brew uninstall thrillmade/logmind/logmind` and `brew untap thrillmade/logmind`, then the command at the top. If Homebrew says logmind is already installed, run `brew reinstall thrillmade/tap/logmind`.
 
 ## Updating the cask
 
