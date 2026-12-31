@@ -1,54 +1,19 @@
-# thrillmade/homebrew-tap
+# Homebrew tap for thrillmade's tools
 
-Homebrew formulas for the [thrillmade](https://github.com/thrillmade) SkDD developer toolchain.
-
-## Quick start
-
-Install the full SkDD toolchain (logmind + clud-bug + baseline skills) in one command:
+On a Mac:
 
 ```bash
-brew install thrillmade/tap/skdd
+brew install thrillmade/tap/logmind
 ```
 
-Then in any repo:
+[logmind](https://logmind.dev) is a small command-line tool that keeps the reasons behind a project's changes. [Its README](https://github.com/thrillmade/logmind#readme) has the first steps, and what to do if you already have 1.x.
 
-```bash
-cd your-project
-logmind init --with-skdd     # also installs clud-bug if missing
-# OR
-npx clud-bug init --with-skdd  # mirror — Node entry; installs logmind if missing
-```
+## What moved
 
-Either entry point lands you at the same end state. The unified install flags are symmetric:
-`logmind init --with-skdd` runs `npx clud-bug init` after; `clud-bug init --with-skdd` runs
-`pip install logmind && logmind init` after. Each opt-in goes one level only — no mutual recursion.
+- **clud-bug** installs with npm now. If you got it here, run `brew uninstall clud-bug`, then follow [its README](https://github.com/thrillmade/clud-bug#readme). The copy that was here stopped at 0.6.34.
+- **skdd** installed logmind and clud-bug together, and it's gone. If you have it, run `brew uninstall skdd clud-bug`, then install the 2 tools one by one.
+- **thrillmade/logmind**, the older tap, stopped at logmind 0.3.4. To move over, run `brew uninstall thrillmade/logmind/logmind` and `brew untap thrillmade/logmind`, then the command at the top.
 
-## Individual formulas
+## Updating the cask
 
-If you only want one tool:
-
-```bash
-brew install thrillmade/tap/logmind     # Python decision-log CLI
-brew install thrillmade/tap/clud-bug    # Skill-driven PR review
-brew install thrillmade/tap/skdd        # Meta — installs both above
-```
-
-## What's in the toolchain
-
-| Tool | Purpose | Website |
-|---|---|---|
-| [logmind](https://logmind.dev) | Decision-log CLI; docs/timeline / decisions / file-structure auto-managed; SkDD skill authoring (`logmind skill new/test/bench/audit/suggest`) | logmind.dev |
-| [clud-bug](https://cludbug.dev) | Skill-driven Claude PR review; deterministic usage dashboard (`clud-bug usage --health`) | cludbug.dev |
-| [agent-skills](https://github.com/thrillmade/agent-skills) catalog | Baseline skills installed by both `logmind init` + `clud-bug init` (critical-issues-only, evidence-based-review, respect-existing-conventions, etc.) | — |
-
-## Migration from `thrillmade/homebrew-logmind`
-
-The old `thrillmade/homebrew-logmind` tap is **deprecated**. It hosted only the logmind formula (pinned at v0.3.4) and is left in place for backward compatibility — `brew install thrillmade/logmind/logmind` continues to work for existing users.
-
-For new installs, use this tap (`thrillmade/tap`). It ships current versions of every formula and is the canonical home going forward. Pattern follows AWS's `aws/homebrew-aws` → `aws/homebrew-tap` migration.
-
-## Maintenance
-
-Auto-update workflow: TODO (will land in a future PR — for now, bumps are manual on each `logmind` / `clud-bug` release).
-
-Formula audit: run `brew audit --strict --new thrillmade/tap/<formula>` before pushing changes.
+Each logmind release opens a pull request here with the new `Casks/logmind.rb`. Merge it, and Homebrew has the new version. Don't edit that file by hand: the next release writes over it.
